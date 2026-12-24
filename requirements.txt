@@ -1,0 +1,7 @@
+# form : https://www.freecodecamp.org/news/python-requirementstxt-explained/
+# package_name1 == version1
+# package_name2 == version 2
+yfinance==1.9.0
+numpy==2.5.0
+matplotlib==3.11.0
+
