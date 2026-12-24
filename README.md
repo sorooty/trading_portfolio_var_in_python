@@ -14,12 +14,34 @@ Lecture : dans 99 % des cas, je ne perds pas plus de 102 842 $ en 50 jours.
 
 Le chiffre change un peu à chaque lancement, car la période se termine toujours aujourd'hui.
 
+## Les fichiers
+
+| Fichier | Ce qu'il fait |
+|---|---|
+| `var_tutorial.py` | Le calcul pas à pas, avec mes commentaires et un graphique fixe |
+| `dash_app.py` | Le même calcul dans une page web, avec des réglages |
+
 ## Lancer le code
 
 ```
-python -m pip install yfinance pandas numpy matplotlib
+python -m pip install yfinance pandas numpy matplotlib dash
+```
+
+Le graphique fixe :
+
+```
 python var_tutorial.py
 ```
+
+La page interactive :
+
+```
+python dash_app.py
+```
+
+Puis ouvrir `http://127.0.0.1:8050` dans le navigateur. `Ctrl + C` dans le terminal pour arrêter.
+
+Il faut Internet au lancement, pour télécharger les prix.
 
 Utiliser `python` et pas `py` : sur mon PC, ce sont deux installations différentes.
 
@@ -60,10 +82,37 @@ log returns > `expm1` > rendements en % > `dot(weights)` > portefeuille en % > `
 `expm1` repasse en %, `log1p` repasse en log.
 
 ## Lire le graphique
+
 ![figure](./DISTRIBUTION_OF_PORTFOLIO_DAY_RETURNS_VaR.png)
+
 - À gauche de 0, des pertes. À droite, des gains.
 - Plus une barre est haute, plus ce résultat est fréquent.
 - La ligne rouge est la VaR : seulement 1 % des résultats sont à sa gauche.
+
+## La page Dash
+
+![figure_dash](./dash_app_capture.png)
+
+Dash permet de créer une page web en Python. Je peux changer deux réglages, et la VaR se recalcule tout de suite :
+
+- **la durée**, de 1 à 50 jours ;
+- **le niveau de confiance**, 95 % ou 99 %.
+
+Comment le fichier est organisé :
+
+| Partie | Son rôle |
+|---|---|
+| `charger_rendements` | Télécharge les prix et calcule le rendement du portefeuille. Lent, donc fait une seule fois au démarrage |
+| `calculer_var` | Calcule les résultats en dollars et la VaR. Rapide, donc refait à chaque réglage |
+| `app.layout` | Ce qu'on voit : titre, réglages, phrase, graphique |
+| `mettre_a_jour` | Le callback : la fonction que Dash relance quand je touche un réglage |
+
+Dans le callback, `Input` est ce qui déclenche le calcul, `Output` est l'endroit où va le résultat.
+
+Ce que j'observe en jouant avec les réglages :
+
+- à 95 %, la VaR baisse, car j'accepte de me tromper plus souvent ;
+- sur 1 jour, elle baisse aussi, car on perd en général moins en un jour qu'en 50.
 
 ## Les limites
 
@@ -74,6 +123,6 @@ log returns > `expm1` > rendements en % > `dot(weights)` > portefeuille en % > `
 
 ## Ce que j'envisage
 
-- Changer un réglage à la fois: confiance à 95 %, 1 jour au lieu de 50, 80 % sur QQQ
+- Tester d'autres poids, par exemple 80 % sur QQQ, et ajouter ce réglage à la page
 - Refaire l'exercice sur le prix du gaz (`TTF=F`), sur 1 jour
-- Tester la VaR: compter les jours où la perte réelle l'a dépassée
+- Tester la VaR : compter les jours où la perte réelle l'a dépassée
