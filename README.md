@@ -18,7 +18,7 @@ Le chiffre change un peu à chaque lancement, car la période se termine toujour
 
 | Fichier | Ce qu'il fait |
 |---|---|
-| `var_tutorial.py` | Le calcul pas à pas, avec mes commentaires et un graphique fixe |
+| `var.py` | Le calcul pas à pas, avec mes commentaires et un graphique fixe |
 | `dash_app.py` | Le même calcul dans une page web, avec des réglages |
 
 ## Lancer le code
