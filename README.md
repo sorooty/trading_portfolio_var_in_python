@@ -55,12 +55,12 @@ Une VaR a toujours 3 éléments : **un montant, une durée, un niveau de confian
 
 D'où l'aller-retour dans le code :
 
-log returns → `expm1` → rendements en % → `dot(weights)` → portefeuille en % → `log1p` → log return du portefeuille
+log returns > `expm1` > rendements en % > `dot(weights)` > portefeuille en % > `log1p` > log return du portefeuille
 
 `expm1` repasse en %, `log1p` repasse en log.
 
 ## Lire le graphique
-
+![figure](./DISTRIBUTION_OF_PORTFOLIO_DAY_RETURNS_VaR.png)
 - À gauche de 0, des pertes. À droite, des gains.
 - Plus une barre est haute, plus ce résultat est fréquent.
 - La ligne rouge est la VaR : seulement 1 % des résultats sont à sa gauche.
