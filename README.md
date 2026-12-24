@@ -72,8 +72,8 @@ log returns → `expm1` → rendements en % → `dot(weights)` → portefeuille 
 - **Sur 50 jours, elle est moins fiable.** Les fenêtres se chevauchent, donc une seule mauvaise journée est comptée 50 fois.
 - **Les frais ne sont pas comptés**, alors que garder 20 % partout oblige à acheter et vendre chaque jour.
 
-## Pour aller plus loin
+## Ce que j'envisage
 
-- [ ] Changer un réglage à la fois : confiance à 95 %, 1 jour au lieu de 50, 80 % sur QQQ
-- [ ] Refaire l'exercice sur le prix du gaz (`TTF=F`), sur 1 jour
-- [ ] Tester la VaR : compter les jours où la perte réelle l'a dépassée
+- Changer un réglage à la fois: confiance à 95 %, 1 jour au lieu de 50, 80 % sur QQQ
+- Refaire l'exercice sur le prix du gaz (`TTF=F`), sur 1 jour
+- Tester la VaR: compter les jours où la perte réelle l'a dépassée
