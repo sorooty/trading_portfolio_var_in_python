@@ -30,7 +30,7 @@ python -m pip install yfinance pandas numpy matplotlib dash
 Le graphique fixe :
 
 ```
-python var_tutorial.py
+python var.py
 ```
 
 La page interactive :
